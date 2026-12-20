@@ -1,0 +1,150 @@
+The function is not deleting every occurrences on The
+array, only the 1st.
+
+I think we should use copies, so we don't rely on 
+arr.length to iterate while also splicing it, you know?
+
+for example, your last version was efficient,
+why is this one not?
+
+> elementToRemove = 2
+
+Iteration 1 | index: 0, item = 1 
+  0 !== 1
+    > Continue;
+
+Iteration  | index: 1, item = 2
+  2 == 2
+    > Remove item '2'
+      > arr.length (3)
+
+Iteration 3 | index: 2, item = 3 **but should be '2'
+
+So, what logic should I try to correct here?
+
+The length of arr is reduced on every iteration.
+
+What happens if I iterate over the arr first and then
+over elementsToRemove?
+
+for (let item of arr) {
+  elementsToRemove.map((element, index) => {
+    if (item === element) {
+      arr.splice(indexOf(item), 1);
+    }
+  });
+}
+
+That could work, or i'll have to iterate using an arr
+method that let's me define a index variable for arr.
+
+
+Iteration 1 || index: 0, item = 1 | element = 2
+  1 === 2 ¿?
+    >No, do nothing. Continue;
+
+Iteration 2 || index: 1, item = 2 | element = 2
+  2 === 2 ¿?
+    >Yes, arr.splice(1, 1)
+      > (4) arr = [1, 2, 3, 2]
+
+# Add a condition at the beginning: When the first match occurs,
+the next splices need to have the splice(findIndex - 1)
+
+Iteration 3 || index: 2, item = 3 | element = 2
+
+The first find needs to splice() at current index but from there on,
+it needs to splice -1 on the index
+
+The problem is not 
+
+I need to use include to ask if the element is present
+
+What if it's the logic that's wrong.
+
+Instead of finding every match and remove them with splice()
+Maybe I should just find every match that IS NOT said element
+For instance:
+
+let arr = [1, 2, 2, 3, 2];
+elementToRemove = 2;
+
+## STEP 1:
+Does arr includes(2)?
+  >Yes, return the index of that value inside a variable:
+    let index = arr.index(value);
+  >No, do nothing. Continue;
+
+## STEP 2:
+Remove the element at the giving index by using
+arr.splice(index, 1);
+
+## STEP 3:
+Repeat STEP 1, asking if the arr still includes(2);
+  >Yes, repeat STEP 2
+  No, do nothing. Continue;
+
+Iteration 1 || index: 0, item = 1 | element = 2
+  Inside [1, 2, 2, 3, 2], is it there a '2'?
+    Yes, 
+
+
+I think the answers is actually "setting" the search to 
+index = 0 on every iteration with indexOf;
+
+## STEP 1:
+Loop through the elementToRemove; "2"
+
+## STEP 2:
+Loop until arr does not longer include "2", for instance:
+
+  while (arr.includes(element) == true) {
+
+  }
+
+## STEP 3:
+Inside the while loop, navigate through arr using 
+  > let index = arr.indexOf(element, 0);
+  
+## STEP 4:
+Remove the element at the gotten index from before,
+  > arr.splice(index, 1);
+
+
+
+Does arr.includes(element) ¿?
+  Yes, arr.indexOf(element);
+
+
+
+
+infinite loop?
+
+
+const sumAll = function (integerA, integerB) {
+  let result = 0;
+
+  if (!Number.isInteger(integerA)
+    || !Number.isInteger(integerB)
+    || integerA <= 0
+    || integerB <= 0) {
+    return "ERROR"
+  } else {
+    let arrayOfIntegers = [integerA, integerB].sort((a, b) => a - b);
+    let startElement = Math.min(...arrayOfIntegers);
+    let endElement = Number(arrayOfIntegers.splice(1));
+    let acc = 0;
+
+    for (let i = startElement; i < endElement; i++) {
+      arrayOfIntegers.push(arrayOfIntegers[acc] + 1);
+      acc++
+    }
+
+    const sumOfIntegers = arrayOfIntegers.reduce((sum, item) => sum + item, 0);
+    result = sumOfIntegers;
+  }
+  console.log(result);
+  return result;
+};
+
+sumAll(2, 4)

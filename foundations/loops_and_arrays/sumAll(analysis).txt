@@ -1,0 +1,200 @@
+...rest of every integer of every number inside the main arr
+
+Starting value = 1
+Ending value = 5
+
+Basically, calculate the sum of all integer
+numbers between 1 <= 5
+
+n = 5
+a = 1
+l = 5
+
+S = n(a + l)/2
+
+Function (1, 5);
+
+## STEP 1: Confirmation
+  Are both arguments integers?
+    *Yes, proceed
+    *No, throw an "ERROR"
+
+## STEP 2: Find the biggest argument (x, y)
+  -Is x > y ¿?
+    *Yes, then assign the values on the formula like:
+      first = y;
+      last = x;
+      numOfInt = last;
+    *No, then assign the values on the formula like:
+      first = x;
+      last = y;
+      numOfInt = last;
+
+## STEP 3: Implement the formula
+  -Declare a variable to calculate and store the sum:
+    let sum = numbOfInt(first + last) / 2;
+  -Return the result
+    return sum;
+
+
+reduce()
+
+InitialValue = 2
+EndValue = 7
+Result = 2+3+4+5+6+7=27
+
+ITERATION 1 ||
+
+
+I only have the first and last numbers so once reduce sums the
+initial plus the first value, it will jump straight to the last
+
+What do i need to do then?
+
+Should put these two numbers inside a arr like [2, 7] and then
+find a way to fill out the numbers in between them so then 
+I can work with full arr like [2, 3, 4, 5, 6, 7]
+
+That would work but it is not sustainable. What if I'm given
+a whole bunch of numbers like [1, 999999999];
+what would be the length of that arr? a mess.
+
+Can I find a way to use reduce()
+
+Again, every solution seems to be an infinite loop.
+
+
+should I push a number after every iteration?
+
+2 + 1 = 3
+
+That would also be messy. I can't image a algorithm more slow,
+but let's try it anyways
+
+## STEP 1: Confirmation
+  Are both arguments integers?
+    *Yes, proceed
+    *No, throw an "ERROR"
+
+## STEP 2: Put the arguments inside an array **[1, 4]
+  let arr = [argOne, argTwo];
+
+## STEP 3: Use de reduce() array method with initial = arr[0];
+  let sumResult = arr.reduce((total, item, index) => {
+    return total + item;
+  }, 0);
+
+## STEP 4: Put conditionals inside reduce() to push a number after
+every iteration, making the arr bigger like **[1, 2,..., 4]
+  let sumResult = arr.reduce((total, item, index) => {
+    arr.splice(index, 0, (item + 1));
+    return total + item; 
+    }, 0);
+
+## STEP 4: Make the iteration stop once we reach the final number [4];
+
+  let sumResult = arr.reduce((total, item, index) => {
+    if (item === (finalNumber - 1)) {
+      return total + finalNumber;
+    } else {
+      arr.splice(index, 0, (item + 1));
+      return total + item; 
+      };
+    }, 
+  0);
+
+  >>ITERATION 1 || total = 0, item = 1, index = 0 >> (2) [1, 4]
+  >>ITERATION 2 || total = 1, item = 2, index = 1 >> (3) [1, 2, 4]
+  >>ITERATION 3 || total = 3, item = 3, index = 2 >> (4) [1, 2, 3, 4]
+
+  Here is where I need to stop the splice(), just before it reaches
+  the last number [4], because '4' it's already there.
+
+  >>ITERATION 4 || total = 6, item = 3, index = 2 >> (4) [1, 2, 3, 4]
+
+Maybe I can use splice() instead of push, idk
+
+I need to make reduce() stop once we reach the final number [7],
+that also means that It most stop push() one element before [7].
+
+We got the array, all we need to do is sum them up
+
+It's only gonna run twice because arrOfInt has a length of (2),
+regardless of me splicing elements inside of it.
+
+So, I have to change the iteration method to be equal to the full length
+of the arr -1, for instance
+
+for (let i = 0; i < (intTwo - 1); i++)
+
+Okay, it works better than expected but I need to find
+a way to insert the new number just after the item
+
+2 3 4 5 6
+
+i = 2
+j = 0
+
+i = 3
+j = 1
+
+i = 4
+j = 2
+
+i = 5
+j = 3
+
+When this point arrives:
+i = 6
+j = 4
+stop iteration. BREAK;
+
+  >>ITERATION 1 || i = 2, j = 0 >> (2) [1, 4]
+
+  >>ITERATION 2 || i = 2, j = 1 >> (2) [1, 4]
+
+We take the two arguments, but we need
+IntOne to be the smallest and,
+IntTwo to be the biggest
+
+I have the two integers
+
+can I sort them and then have them assigned to
+a variable with an arr?
+
+is intOne > intTwo?
+  *Yes, the push intTwo inside [] first;
+    and then push intOne inside [intTwo, ] last;
+  *No,
+
+  sortArr = [4, 2]
+
+  newArr = [sortArr[0], sortArr[1]];
+
+## STEP 1: Create an array that grows with
+initial value = whatever value is smaller 
+between integerA & integerB; For instance:
+  - Compare both arguments
+    let args = [integerA, integerB].sort().pop()
+
+    let minArg = args.min()
+
+  - Find the max value and splice() it
+    let growingArr = arr
+
+## STEP 2: Create a loop
+  At index = 0, the item = 2
+
+  At index = 1, the item = 3
+
+  At index = 2, the item = 4
+
+  At index = 3, already the item = 5
+
+  So, every iteration we are gonna push()
+  our current item plus 1
+
+  for let i = startElement
+  while i < endElement, i++
+
+
