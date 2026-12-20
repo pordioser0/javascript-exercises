@@ -1,27 +1,35 @@
-const sumAll = function(argOne, argTwo) {
-  let firstInt = 0;
-  let lastInt = 0;
-  let numOfInt;
-  let sum;
+const sumAll = function(intOne, intTwo) {
+let result = 0;
 
-  if (!Number.isInteger(argOne) && !Number.isInteger(argTwo)) {
-    return "ERROR"
+  if (!Number.isInteger(intOne) || !Number.isInteger(intTwo)) {
+    return "ERROR";
   } else {
-    if (argOne > argTwo) {
-      firstInt = argTwo;
-      lastInt = argOne;
-    } else {
-      firstInt = argOne;
-      lastInt = argTwo;
-    }
-    numOfInt = lastInt;
-    sum = (numOfInt * (firstInt + lastInt)) / 2;
-  };
-  console.log(sum);
-  return sum;
+    let arrOfInt = [intOne, intTwo];
+
+    let tempSum = arrOfInt.reduce((total, item, index) => {
+      arrOfInt.splice((index + 1), 0, (item + 1));
+      return (total + item);
+    }, 0);
+    let sum = arrOfInt.reduce((sum, current) => sum + current, 0);
+    result = sum;
+  }
+  console.log(result);
+  return result;
 };
 
-sumAll(2, 4)
+sumAll(2, 4);
+
+
+
+
+
+
+
+
+
+
+
+
 
 // Do not edit below this line
 module.exports = sumAll;
