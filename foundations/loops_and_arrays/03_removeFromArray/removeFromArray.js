@@ -1,27 +1,33 @@
-const removeFromArray = function(arr, ...elementToRemove) {
-  let arrCopy = arr.slice();
-  let elementToRemoveArrCopy = elementToRemove.slice();
+const removeFromArray = function(arr, ...elementsToRemove) {
+  
+  for (let element of elementsToRemove) {
 
-  for (let element of elementToRemoveArrCopy) {
-    arrCopy.map((item, index) => {
-      if (item === element) {
-        arrCopy.splice(index, 1)
-      }
-      console.log(arrCopy);
-    });
+    while (arr.includes(element)) {
+      let index = arr.indexOf(element, 0);
+
+      arr.splice(index, 1);
+      console.log(arr);
+    }
+
   };
-
+  return arr;
 };
 
-let practiceArr = [1, 2, 3, 4, 5, 2];
-removeFromArray((practiceArr), 2, 4);
-
-//   arrCopy.map((item, index) => {
-//     if (item === elementToRemove) {
-//       arrCopy.splice(index, 1)
-//     }
-//     console.log(arrCopy);
-//   });
+removeFromArray([1, 2, 4, 2, 3, 2], 2, 4);
 
 // Do not edit below this line
 module.exports = removeFromArray;
+
+
+
+//   for (let element of elementsToRemove) {
+//     arr.map((item, index) => {
+//       if (item === element) {
+//         arr.splice(index, 1);
+//       }
+//       console.log(arr)
+//     });
+//   };
+//   return arr;
+// };
+
