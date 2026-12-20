@@ -1,35 +1,29 @@
-const sumAll = function(argOne, argTwo) {
+const sumAll = function (integerA, integerB) {
   let result = 0;
 
-  if (!Number.isInteger(argOne) || !Number.isInteger(argTwo)) {
-    return "ERROR";
-  } else if (argOne < 0 || argTwo < 0) {
-    return "ERROR";
+  if (!Number.isInteger(integerA)
+    || !Number.isInteger(integerB)
+    || integerA <= 0
+    || integerB <= 0) {
+    return "ERROR"
   } else {
-    let index = 1;
-    let newArr = [argOne, argTwo].sort((a, b) => a - b);
-    let intOne = newArr[0];
-    let intTwo = newArr[1];
-    let arrOfInt = [newArr[0], newArr[1]];
+    let arrayOfIntegers = [integerA, integerB].sort((a, b) => a - b);
+    let startElement = Math.min(...arrayOfIntegers);
+    let endElement = Number(arrayOfIntegers.splice(1));
+    let acc = 0;
 
-    console.log(arrOfInt);
-    for (let i = intOne; i < intTwo; i++) {
-      if (i === (intTwo - 1)) {
-        break;
-      } else {
-        arrOfInt.splice(index, 0, (i + 1));
-        console.log(arrOfInt);
-        index++;
-      }
+    while (arrayOfIntegers[arrayOfIntegers.length - 1] !== endElement) {
+      arrayOfIntegers.push(arrayOfIntegers[acc] + 1);
+      acc++
     }
-    const sum = arrOfInt.reduce((sum, current) => sum + current, 0);
-    result = sum;
+    const sumOfIntegers = arrayOfIntegers.reduce((sum, item) => sum + item, 0);
+    result = sumOfIntegers;
   }
-  console.log(result);
   return result;
 };
 
-sumAll(2, -4)
+
+sumAll(0, 4)
 
 // Do not edit below this line
 module.exports = sumAll;
