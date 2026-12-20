@@ -12,18 +12,19 @@ const sumAll = function (integerA, integerB) {
     let endElement = Number(arrayOfIntegers.splice(1));
     let acc = 0;
 
-    while (arrayOfIntegers[arrayOfIntegers.length - 1] !== endElement) {
+    for (let i = startElement; i < endElement; i++) {
       arrayOfIntegers.push(arrayOfIntegers[acc] + 1);
       acc++
     }
+
     const sumOfIntegers = arrayOfIntegers.reduce((sum, item) => sum + item, 0);
     result = sumOfIntegers;
   }
+  console.log(result);
   return result;
 };
 
-
-sumAll(0, 4)
+sumAll(2, 4)
 
 // Do not edit below this line
 module.exports = sumAll;
