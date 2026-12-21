@@ -1,0 +1,19 @@
+What did I learn from the previous exercises? This exercise feels like a recompilation of everything I tried
+and learned.
+
+01_repeatString = basic loop structure;
+02_reverseString = array & array methods;
+03_removeFromArray = ...rest, Default values;
+04_sumAll = Destructuring;
+05_leapYears = Practical use of "true" & "false" to reduce nesting;
+
+How are we gonna do this?
+I guess we have the mathematical approach, in which we type the formula
+and insert the argument exactly where we want it.
+
+## from ºF to ºC:  temp °F ≘ (x − 32) * ⁠5/9 °C
+
+## from °C to °F:  temp °C ≘ (x * ⁠9/5⁠ + 32) °F
+
+I could separate the number by its ".", round the decimals
+and then join them.

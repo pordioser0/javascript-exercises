@@ -1,0 +1,44 @@
+### Input: Number (a year)
+
+### Condition: is it a leap year?
+
+### Output: true or false
+
+### SOLUTIONS
+
+1. Find a leap year and store it as example in a variable
+CONST, to then compare the year given with it
+  > 2024
+
+2. Implement basic logic
+
+Is year % 4 = 0
+  >Yes:
+    >> Is year % 100 = 0
+     >> Yes = false **not a leap
+     >> No = true **it is a leap
+  >No:
+    >> Is year % 400 = 0
+      >Yes = true **it is a leap
+      >No = false **not a leap
+  
+
+
+Divided by 100 and 400 CAN happen
+
+Maybe i don't need the == 0
+
+# CASE 1:
+year % 400 = 0
+  > Yes: Is year % 4 = 0
+    >> Yes: Is year % 100 = 0
+      >>> Yes = true **it is a leap
+      >>> No = false **not a leap
+  > No: Is year % 4 = 0
+    >> Yes: Is year % 100 = 0
+      >>> Yes = false **not a leap
+      >>> No = true ** a leap
+
+How can i make these repetitions be less repetitive
+
+Look at the hint
