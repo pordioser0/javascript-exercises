@@ -7,8 +7,9 @@ const sumAll = function (integerA, integerB) {
     || integerB <= 0) {
     return "ERROR"
   } else {
+    // Create and sort an array containing both arguments
     let arrayOfIntegers = [integerA, integerB].sort((a, b) => a - b);
-    let startElement = Math.min(...arrayOfIntegers);
+    let startElement = arrayOfIntegers[0];
     let endElement = Number(arrayOfIntegers.splice(1));
     let acc = 0;
 
@@ -24,7 +25,7 @@ const sumAll = function (integerA, integerB) {
   return result;
 };
 
-sumAll(2, 4)
+sumAll(7, 2)
 
 // Do not edit below this line
 module.exports = sumAll;
